@@ -85,3 +85,13 @@ class TitanicData(BaseModel):
     fare: float
     embarked: str
     familySize: int
+
+
+class PhoneData(BaseModel):
+    Rating: float
+    Num_Ratings: int
+    RAM: int
+    ROM: int
+    Battery: int
+    Processor: str
+    Front_Cam: int

@@ -6,7 +6,7 @@ API = "http://127.0.0.1:8000"
 st.title("ML All Models")
 
 model = st.selectbox("chose one model:", [
-    "StudentPerformance", "Bank", "Diabetes", "Mushrooms", "Telecom", "Titanic",
+    "StudentPerformance", "Bank", "Diabetes", "Mushrooms", "Telecom", "Titanic", "Phone",
 ])
 
 
@@ -156,4 +156,19 @@ elif model == "Titanic":
         send("/titanic/predict", {
             "pclass": pclass, "sex": sex, "age": age, "fare": fare,
             "embarked": embarked, "familySize": family_size,
+        })
+
+elif model == "Phone":
+    rating = st.number_input("Rating", 0.0, 5.0, 4.0)
+    num_ratings = st.number_input("Num_Ratings", 0, value=0)
+    ram = st.number_input("RAM", 0, value=4)
+    rom = st.number_input("ROM", 0, value=64)
+    battery = st.number_input("Battery", 0, value=5000)
+    processor = st.text_input("Processor")
+    front_cam = st.number_input("Front_Cam", 0, value=8)
+
+    if st.button("check"):
+        send("/phone/predict", {
+            "Rating": rating, "Num_Ratings": num_ratings, "RAM": ram, "ROM": rom,
+            "Battery": battery, "Processor": processor, "Front_Cam": front_cam,
         })
